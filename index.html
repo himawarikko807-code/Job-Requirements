@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>採用要件定義 ワークショップアプリ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+        }
+        .step-card {
+            transition: all 0.5s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.7s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hint-bubble {
+            background-color: #f0f9ff; /* sky-50 */
+            border-left: 4px solid #0ea5e9; /* sky-500 */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="app" class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <!-- Header -->
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">採用要件定義 ワークショップアプリ</h1>
+            <p class="mt-2 text-slate-600">対話を通じて、求める人物像の解像度を高めましょう。</p>
+        </header>
+
+        <main id="main-content">
+            <!-- App content will be rendered here by JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        const appState = {
+            currentStep: 0,
+            // ワークで入力されるデータ
+            workshopData: {
+                idealPerformance: '',
+                specificActions: '',
+                mission: '',
+                behaviors: ['', '', ''],
+                skills: ['', '', ''],
+            },
+            // 各ステップの定義
+            steps: [
+                {
+                    id: 'intro',
+                    title: 'ようこそ',
+                    render: (app, state) => `
+                        <div class="step-card bg-white p-6 md:p-8 rounded-xl shadow-lg text-center fade-in">
+                            <h2 class="text-2xl font-bold text-sky-700 mb-4">目的の確認</h2>
+                            <p class="text-slate-600 mb-6 leading-relaxed">このワークでは、対話を通して「どんな人に来てほしいのか」という採用要件を言語化し、構造化することを目指します。<br>特に新卒幹部候補など、ポテンシャルを重視する採用で効果的です。</p>
+                            <button onclick="App.nextStep()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-opacity-50">
+                                ワークを開始する
+                            </button>
+                        </div>
+                    `,
+                },
+                {
+                    id: 'step1_performance',
+                    title: 'Step 1: 3年後の理想像を描く (成果)',
+                    render: (app, state) => `
+                        <div class="step-card bg-white p-6 md:p-8 rounded-xl shadow-lg fade-in">
+                            <div class="text-sm text-slate-500 mb-1">Step 1 / 4</div>
+                            <h2 class="text-2xl font-bold text-slate-800 mb-4">理想の「成果」を言語化する</h2>
+                            <p class="text-slate-600 mb-6">採用した人が入社して3年後、最高のパフォーマンスを発揮している姿を想像してください。<br>その人は、具体的にどんな<strong class="text-sky-600">「成果」</strong>を出していますか？</p>
+                            
+                            <div class="hint-bubble p-4 mb-6 rounded-r-lg">
+                                <h3 class="font-bold text-sky-800 mb-2">問いかけのヒント💡</h3>
+                                <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+                                    <li>どんなプロジェクトを成功に導いていますか？</li>
+                                    <li>周りの人からは、どのように評価・感謝されていますか？</li>
+                                    <li>その成果によって、チームや会社にどんな良い変化が起きていますか？</li>
+                                </ul>
+                            </div>
+
+                            <textarea id="idealPerformance" oninput="App.updateData('idealPerformance', this.value)" class="w-full h-40 p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition" placeholder="（例）前例のないマーケティング施策を自ら企画・実行し、新規顧客層の獲得に大きく貢献している。その結果、チームの年間目標を120%達成する原動力となった。">${state.workshopData.idealPerformance}</textarea>
+                            <div class="mt-6 flex justify-between items-center">
+                                <button onclick="App.prevStep()" class="text-slate-600 hover:text-slate-800 font-medium py-2 px-4 rounded-lg transition">← 戻る</button>
+                                <button onclick="App.nextStep()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105">次の質問へ →</button>
+                            </div>
+                        </div>
+                    `,
+                },
+                {
+                    id: 'step1_actions',
+                    title: 'Step 1: 3年後の理想像を描く (行動)',
+                    render: (app, state) => `
+                        <div class="step-card bg-white p-6 md:p-8 rounded-xl shadow-lg fade-in">
+                            <div class="text-sm text-slate-500 mb-1">Step 2 / 4</div>
+                            <h2 class="text-2xl font-bold text-slate-800 mb-4">成果を生み出す「行動」を具体化する</h2>
+                            <p class="text-slate-600 mb-2">素晴らしい成果ですね！では、その成果は、どのような<strong class="text-sky-600">「行動」</strong>や<strong class="text-sky-600">「判断」</strong>から生まれたのでしょうか？</p>
+                            <div class="mb-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+                                <p class="text-sm text-slate-500 mb-1">先ほど描写した「成果」：</p>
+                                <p class="text-slate-700 whitespace-pre-wrap">${state.workshopData.idealPerformance || '（前のステップで入力した成果がここに表示されます）'}</p>
+                            </div>
+                            
+                            <div class="hint-bubble p-4 mb-6 rounded-r-lg">
+                                <h3 class="font-bold text-sky-800 mb-2">問いかけのヒント💡</h3>
+                                <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+                                    <li>困難な状況に直面した時、その人はどう考え、どう動きますか？</li>
+                                    <li>周りが気づいていない課題やチャンスを、どのように見つけますか？</li>
+                                    <li>自分の専門外のメンバーを、どのように巻き込み、協力を得ますか？</li>
+                                </ul>
+                            </div>
+
+                            <textarea id="specificActions" oninput="App.updateData('specificActions', this.value)" class="w-full h-40 p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition" placeholder="（例）&#10;・データ分析から課題の仮説を立て、自ら関係部署にヒアリングして回る。&#10;・自分のアイデアに固執せず、チームメンバーの意見を積極的に取り入れて計画を修正する。&#10;・失敗を恐れず、まずは小さく試してみる姿勢がある。">${state.workshopData.specificActions}</textarea>
+                            <div class="mt-6 flex justify-between items-center">
+                                <button onclick="App.prevStep()" class="text-slate-600 hover:text-slate-800 font-medium py-2 px-4 rounded-lg transition">← 戻る</button>
+                                <button onclick="App.nextStep()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105">要件を構造化する →</button>
+                            </div>
+                        </div>
+                    `,
+                },
+                {
+                    id: 'step2_structure',
+                    title: 'Step 2: 採用要件を構造化する',
+                    render: (app, state) => `
+                        <div class="step-card bg-white p-6 md:p-8 rounded-xl shadow-lg fade-in">
+                            <div class="text-sm text-slate-500 mb-1">Step 3 / 4</div>
+                            <h2 class="text-2xl font-bold text-slate-800 mb-6">採用要件を構造化する</h2>
+
+                            <div class="space-y-8">
+                                <!-- Mission -->
+                                <div>
+                                    <h3 class="text-xl font-semibold text-sky-700 mb-2">① Mission <span class="text-sm font-normal text-slate-500">- 3年後に果たしてほしい役割</span></h3>
+                                    <p class="text-sm text-slate-600 mb-3">これまでの対話を元に、このポジションに期待する究極のミッションを一行で表現してみましょう。</p>
+                                    <input type="text" id="mission" value="${state.workshopData.mission}" oninput="App.updateData('mission', this.value)" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" placeholder="（例）データドリブンな施策立案の文化をチームに根付かせる">
+                                </div>
+
+                                <!-- Behavior -->
+                                <div>
+                                    <h3 class="text-xl font-semibold text-sky-700 mb-2">② Behavior <span class="text-sm font-normal text-slate-500">- 行動特性・思考特性 (3〜5つ)</span></h3>
+                                    <p class="text-sm text-slate-600 mb-3">ミッション達成に必要な行動や考え方の特徴を、キーワードで書き出しましょう。</p>
+                                    <div id="behaviors-container" class="space-y-2">
+                                        ${state.workshopData.behaviors.map((b, index) => `
+                                            <input type="text" value="${b}" oninput="App.updateListData('behaviors', ${index}, this.value)" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" placeholder="行動特性 ${index + 1}">
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- Skill/Experience -->
+                                <div>
+                                    <h3 class="text-xl font-semibold text-sky-700 mb-2">③ Skill/Experience <span class="text-sm font-normal text-slate-500">- 学生時代の経験で測れる要素</span></h3>
+                                    <p class="text-sm text-slate-600 mb-3">これらの行動特性は、学生時代のどんな経験から見極められるでしょうか？</p>
+                                     <div id="skills-container" class="space-y-2">
+                                        ${state.workshopData.skills.map((s, index) => `
+                                            <input type="text" value="${s}" oninput="App.updateListData('skills', ${index}, this.value)" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" placeholder="経験・スキル ${index + 1}">
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 flex justify-between items-center">
+                                <button onclick="App.prevStep()" class="text-slate-600 hover:text-slate-800 font-medium py-2 px-4 rounded-lg transition">← 戻る</button>
+                                <button onclick="App.nextStep()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105">サマリーを見る →</button>
+                            </div>
+                        </div>
+                    `,
+                },
+                {
+                    id: 'summary',
+                    title: 'サマリー',
+                     render: (app, state) => `
+                        <div class="step-card bg-white p-6 md:p-8 rounded-xl shadow-lg fade-in">
+                            <div class="text-sm text-slate-500 mb-1">Step 4 / 4</div>
+                            <h2 class="text-2xl font-bold text-slate-800 mb-6">採用要件定義（初版）</h2>
+
+                            <div id="summary-content" class="space-y-6 bg-slate-50 p-6 rounded-lg border">
+                                <div>
+                                    <h3 class="text-lg font-bold text-sky-800 border-b-2 border-sky-200 pb-2 mb-3">Mission</h3>
+                                    <p class="text-slate-700 text-lg">${state.workshopData.mission || '未入力'}</p>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-sky-800 border-b-2 border-sky-200 pb-2 mb-3">Behavior</h3>
+                                    <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                        ${state.workshopData.behaviors.filter(b => b).map(b => `<li>${b}</li>`).join('') || '<li>未入力</li>'}
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-sky-800 border-b-2 border-sky-200 pb-2 mb-3">Skill/Experience</h3>
+                                    <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                         ${state.workshopData.skills.filter(s => s).map(s => `<li>${s}</li>`).join('') || '<li>未入力</li>'}
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 hint-bubble p-4 rounded-r-lg">
+                               <h3 class="font-bold text-sky-800 mb-2">Next Step: 採用実務への接続</h3>
+                                <p class="text-sm text-slate-700">この要件定義を元に、以下について対話してみましょう。<br>
+                                ・面接で各項目をどう見極めるか？（具体的な質問の作成）<br>
+                                ・この人物像に響くメッセージや広報戦略は何か？</p>
+                            </div>
+
+                            <div class="mt-8 flex justify-between items-center">
+                                <button onclick="App.prevStep()" class="text-slate-600 hover:text-slate-800 font-medium py-2 px-4 rounded-lg transition">← 修正する</button>
+                                <button onclick="App.copySummary()" id="copy-button" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105">結果をコピー</button>
+                            </div>
+                        </div>
+                    `,
+                }
+            ],
+        };
+
+        const App = {
+            state: appState,
+            
+            init() {
+                this.render();
+            },
+
+            render() {
+                const mainContent = document.getElementById('main-content');
+                const currentStep = this.state.steps[this.state.currentStep];
+                mainContent.innerHTML = currentStep.render(this, this.state);
+            },
+
+            nextStep() {
+                if (this.state.currentStep < this.state.steps.length - 1) {
+                    this.state.currentStep++;
+                    this.render();
+                    window.scrollTo(0, 0);
+                }
+            },
+
+            prevStep() {
+                if (this.state.currentStep > 0) {
+                    this.state.currentStep--;
+                    this.render();
+                    window.scrollTo(0, 0);
+                }
+            },
+            
+            updateData(key, value) {
+                this.state.workshopData[key] = value;
+            },
+
+            updateListData(key, index, value) {
+                this.state.workshopData[key][index] = value;
+            },
+
+            copySummary() {
+                const data = this.state.workshopData;
+                const textToCopy = `
+# 採用要件定義（初版）
+
+## Mission
+${data.mission || '未入力'}
+
+## Behavior (行動特性・思考特性)
+${data.behaviors.filter(b => b).map(b => `- ${b}`).join('\n') || '- 未入力'}
+
+## Skill/Experience (学生時代の経験で測れる要素)
+${data.skills.filter(s => s).map(s => `- ${s}`).join('\n') || '- 未入力'}
+                `.trim();
+                
+                // navigator.clipboard が安全でないコンテキストでは使えないことがあるため、代替手段も用意
+                try {
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        const button = document.getElementById('copy-button');
+                        button.textContent = 'コピーしました！';
+                        setTimeout(() => { button.textContent = '結果をコピー'; }, 2000);
+                    });
+                } catch (err) {
+                    // 古いブラウザ向けのフォールバック
+                    const textArea = document.createElement("textarea");
+                    textArea.value = textToCopy;
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    try {
+                        document.execCommand('copy');
+                        const button = document.getElementById('copy-button');
+                        button.textContent = 'コピーしました！';
+                        setTimeout(() => { button.textContent = '結果をコピー'; }, 2000);
+                    } catch (err) {
+                        console.error('コピーに失敗しました', err);
+                    }
+                    document.body.removeChild(textArea);
+                }
+            }
+        };
+
+        // アプリケーションの初期化
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init();
+        });
+    </script>
+
+</body>
+</html>
